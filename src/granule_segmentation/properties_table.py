@@ -28,7 +28,7 @@ def get_granule_properties_table(
             ],
         )
     )
-
+# type: ignore
     # Derive some extra columns that aren't provided by skimage
     granule_df["circularity_equiv"] = (
         granule_df["major_axis_length"] / granule_df["equivalent_diameter_area"]
@@ -65,7 +65,7 @@ def create_summary(granule_df: pd.DataFrame, image_paths: list[Path]) -> pd.Data
         "eccentricity",
     ]
     function_mapping = {n: "mean" for n in columns_of_interest}
-    # There was a change here with pandas 3.0, this used to allow `im_name` as a key, but not any more..
+    # There was a change here with pandas 3.0, this used to allow `im_name` as a key, but not any more...
     # doesn't really matter, as we're just counting
     function_mapping["label"] = "count"
 

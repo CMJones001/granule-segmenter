@@ -54,11 +54,11 @@ def create_detection_plots(
 
 
 def create_axes(
-    n_axes=1,
-    col_wrap=4,
-    axes_height=4,
-    fig_width=None,
-    aspect=1.0,
+    n_axes: int =1,
+    col_wrap: int =4,
+    axes_height: Optional[float] = 4.0,
+    fig_width: Optional[float] =None,
+    aspect: float =1.0,
     squeeze=True,
     projection: Optional[str] = None,
     **subplot_kw,
@@ -102,20 +102,23 @@ def create_axes(
 
     """
     n_cols = min(n_axes, col_wrap)
-    n_rows = np.ceil(n_axes / n_cols).astype(int)
+    n_rows = int(np.ceil(n_axes / n_cols))
     n_axes_blank = n_cols * n_rows - n_axes
 
-    # print(f'n_axes = {n_axes}, nBlank = {n_axes_blank}, n_rows = {n_rows}, n_cols = {n_cols}')
-    # raise SystemExit
+    if fig_width is None and axes_height is None:
+        raise ValueError()
 
-    if fig_width is None:
-        axes_width = axes_height * aspect
-        fig_width = n_cols * axes_width
-        fig_height = n_rows * axes_height
-    else:
-        axes_width = fig_width / n_cols
-        axes_height = axes_width / aspect
-        fig_height = axes_height * n_rows
+    match (fig_width, axes_height):
+        case (None, None):
+            raise ValueError("At least one of fig_width and fig_height must be non-None")
+        case (None, ax_height):
+            axes_width = ax_height * aspect
+            fig_width = n_cols * axes_width
+            fig_height = n_rows * ax_height
+        case (fig_width, _):
+            axes_width = fig_width / n_cols
+            axes_height = axes_width / aspect
+            fig_height = axes_height * n_rows
 
     if projection is not None:
         if not subplot_kw:

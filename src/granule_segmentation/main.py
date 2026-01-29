@@ -136,11 +136,11 @@ class SaveDirs:
         else:
             return self.base_dir / f"{label}{self.ext}"
 
-    def create_base_dir(self, parents: bool = False):
+    def create_base_dir(self, parents: bool = False) -> "SaveDirs":
         self.base_dir.mkdir(parents=parents, exist_ok=True)
         return self
 
-    def create_dirs(self):
+    def create_dirs(self) -> "SaveDirs":
         self.detection_dir.mkdir(exist_ok=True)
         self.stats_dir.mkdir(exist_ok=True)
         return self
@@ -163,7 +163,7 @@ def _parse_input_images(image_path: Path, extension: str = "*.png") -> list[Path
     raise SystemExit(f"Given path {image_path} is not a file or directory")
 
 
-def parse_args():
+def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
 
     parser.add_argument(
@@ -189,8 +189,8 @@ def parse_args():
     )
     return parser.parse_args()
 
-
-if __name__ == "__main__":
+def run_cli():
+    """Provide an entry point for the uv runner as a script."""
     args = parse_args()
     main(
         args.image_path,
@@ -198,3 +198,6 @@ if __name__ == "__main__":
         args.create_plots,
         truncate_images=args.limit_frames,
     )
+
+if __name__ == "__main__":
+    run_cli()
